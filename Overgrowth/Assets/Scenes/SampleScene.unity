@@ -8479,12 +8479,12 @@ MonoBehaviour:
   canBuild: 1
   health: 50
   maxHealth: 100
-  speed: 500
+  speed: 400
   damage: 2
   animator: {fileID: 458720344}
   spriteRenderer: {fileID: 458720345}
   rb: {fileID: 1561144344}
-  attackCoolDown: 2
+  attackCoolDown: 1
   coolDownTimer: 0
   range: 10
   enemyLayer:
