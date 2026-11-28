@@ -20,6 +20,7 @@ public class GameData : MonoBehaviour
     public int money;
 
 // 0: wrath plant
+// 1: cactus
     public List<int> plantCount;
 
     public PlayerMovement player;
@@ -67,6 +68,9 @@ public class GameData : MonoBehaviour
         if(pd.effect == "attack")
         {
             player.damage += pd.effectAmount;
+        } else if(pd.effect == "thorns")
+        {
+            player.hasThorns = true;
         }
     }
 
@@ -76,6 +80,12 @@ public class GameData : MonoBehaviour
         if(pd.effect == "attack")
         {
             player.damage -= pd.effectAmount;
+        } else if(pd.effect == "thorns")
+        {
+            if(plantCount[index] <= 0)
+            {
+                player.hasThorns = false;
+            }
         }
     }
 }

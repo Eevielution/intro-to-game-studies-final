@@ -1343,6 +1343,7 @@ MonoBehaviour:
   roundOn: 0
   plantInfo:
   - {fileID: 11400000, guid: fc5e6262d38752e41af83d245d3168dc, type: 2}
+  - {fileID: 11400000, guid: 71dacc862c052f744a07059808e3a9ae, type: 2}
   playerMovement: {fileID: 1561144339}
   remainingTime: 0
   timerText: {fileID: 458686392}
@@ -1380,6 +1381,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: c3278d88ae5aff247a57031a1b32e3c6, type: 3}
   plantIcons:
   - {fileID: 21300000, guid: 14a85a68ccd2c9848b1c0f3476655ff7, type: 3}
+  - {fileID: 21300000, guid: e9e323ba529270d418c67825221a5bd2, type: 3}
   inventoryPanel: {fileID: 342289930}
 --- !u!4 &232529280
 Transform:
@@ -7727,6 +7729,7 @@ RectTransform:
   - {fileID: 1729517473}
   - {fileID: 1679663506}
   - {fileID: 1998975565}
+  - {fileID: 1798868492}
   m_Father: {fileID: 1308597369}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -8478,6 +8481,7 @@ MonoBehaviour:
   canMove: 1
   canAttack: 1
   canBuild: 1
+  hasThorns: 0
   health: 50
   maxHealth: 100
   speed: 400
@@ -8500,10 +8504,12 @@ MonoBehaviour:
   - {fileID: 1729517474}
   - {fileID: 1679663507}
   - {fileID: 1998975566}
+  - {fileID: 1798868493}
   placeables:
   - {fileID: 1571883021916788439, guid: df82b1e19c71a824ba5006330d63a237, type: 3}
   - {fileID: 1571883021916788439, guid: d2481b0c2df600e40a58ad8d26a12bc7, type: 3}
   - {fileID: 5582777727238345706, guid: 45444f2b76523c84cad5dc327a098256, type: 3}
+  - {fileID: 5582777727238345706, guid: 93ecbe1cf3964184397ceed4a4825f68, type: 3}
   mainCamera: {fileID: 330585545}
   inventoryText:
   - {fileID: 1338546391}
@@ -9034,7 +9040,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.5411765}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9576,6 +9582,81 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1798868491
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1798868492}
+  - component: {fileID: 1798868494}
+  - component: {fileID: 1798868493}
+  m_Layer: 5
+  m_Name: Cactus icon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1798868492
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798868491}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1455121156}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 163.5558, y: 163.5558}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1798868493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798868491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.45882353}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: e9e323ba529270d418c67825221a5bd2, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1798868494
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798868491}
+  m_CullTransparentMesh: 1
 --- !u!1 &1804740655
 GameObject:
   m_ObjectHideFlags: 0

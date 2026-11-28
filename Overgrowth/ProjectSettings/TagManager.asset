@@ -11,6 +11,7 @@ TagManager:
   - gunTurret
   - composter
   - attackPlant
+  - cactus
   layers:
   - Default
   - TransparentFX

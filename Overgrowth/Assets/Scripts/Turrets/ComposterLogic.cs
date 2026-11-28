@@ -31,6 +31,14 @@ public class ComposterLogic : MonoBehaviour
             if(bm.attackPlayer)
             {
                 pw.health -= bm.damage;
+
+                if(pw.hasThorns)
+                {
+                    bm.ogParent.GetComponent<BasicEnemyLogic>().health -= bm.damage;
+
+                    bm.ogParent.GetComponent<BasicEnemyLogic>().checkForDeath();
+                }
+
                 Destroy(bm.gameObject);
 
                 if(pw.health <= 0)

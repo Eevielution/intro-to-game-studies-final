@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
     public bool canMove = true;
     public bool canAttack = true;
     public bool canBuild = true;
+    public bool hasThorns = false;
     public int health = 100;
     public int maxHealth = 100;
     public int speed = 10;
@@ -43,7 +44,7 @@ public class PlayerMovement : MonoBehaviour
     {
         GameData.Instance.startGame();
         GameData.Instance.addPlant(0, placeables[2].GetComponent<PlaceableWrapper>().plantData);
-        // GameData.Instance.addPlant(0, placeables[1].GetComponent<PlaceableWrapper>().plantData);
+        GameData.Instance.addPlant(1, placeables[3].GetComponent<PlaceableWrapper>().plantData);
         RoundManager.Instance.startRound();
         updateInventory();
     }
@@ -153,7 +154,7 @@ public class PlayerMovement : MonoBehaviour
             hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.b, hotbarIcons[selected].color.g, 0.5f);
             selected++;
 
-            if(selected > 2)
+            if(selected > 3)
             {
                 selected = 0;
             }
@@ -168,7 +169,7 @@ public class PlayerMovement : MonoBehaviour
 
             if(selected < 0)
             {
-                selected = 2;
+                selected = 3;
             }
 
             hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.b, hotbarIcons[selected].color.g, 1);
@@ -238,6 +239,15 @@ public class PlayerMovement : MonoBehaviour
         if(col.gameObject.tag == "Bullet" && col.gameObject.GetComponent<BulletMove>().attackPlayer)
         {
             health -= col.gameObject.GetComponent<BulletMove>().damage;
+
+            if(hasThorns)
+            {
+                // this is disgusting, fix it later
+                col.gameObject.GetComponent<BulletMove>().ogParent.GetComponent<BasicEnemyLogic>().health -=  col.gameObject.GetComponent<BulletMove>().damage;
+
+                col.gameObject.GetComponent<BulletMove>().ogParent.GetComponent<BasicEnemyLogic>().checkForDeath();
+            }
+
             Destroy(col.gameObject);
 
             if(health <= 0)

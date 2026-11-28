@@ -91,9 +91,21 @@ public class BasicEnemyLogic : MonoBehaviour
         if(currentTarget.tag == "player")
         {
             player.GetComponent<PlayerMovement>().health -= damage;
+
+            if(player.GetComponent<PlayerMovement>().hasThorns)
+            {
+                health -= damage;
+
+                checkForDeath();
+            }
         } else
         {
             currentTarget.gameObject.GetComponent<PlaceableWrapper>().health -= damage;
+
+            if(currentTarget.GetComponent<PlaceableWrapper>().hasThorns)
+            {
+                health -= damage;
+            }
 
             if(currentTarget.gameObject.GetComponent<PlaceableWrapper>().health <= 0)
             {
@@ -105,6 +117,8 @@ public class BasicEnemyLogic : MonoBehaviour
                     currentTarget.GetComponent<ComposterLogic>().revert();
                 }
             }
+
+            checkForDeath();
         }
     }
 
@@ -117,6 +131,7 @@ public class BasicEnemyLogic : MonoBehaviour
         newBullet.GetComponent<BulletMove>().target = currentTarget;
         newBullet.GetComponent<BulletMove>().life = 1f;
         newBullet.GetComponent<BulletMove>().damage = damage;
+        newBullet.GetComponent<BulletMove>().ogParent = gameObject;
     }
 
     Transform getNewTarget()
@@ -161,18 +176,23 @@ public class BasicEnemyLogic : MonoBehaviour
             health -= col.gameObject.GetComponent<BulletMove>().damage;
             Destroy(col.gameObject);
 
-            if(health <= 0)
-            {
-                for(int i = 0; i < 3; i++)
-                {
-                    GameData.Instance.resources[i] += resources[i];
-                }
+            checkForDeath();
+        }
+    }
 
-                GameData.Instance.money += money;
-                player.GetComponent<PlayerMovement>().updateInventory();
-                checkForComposters();
-                Destroy(gameObject);
+    public void checkForDeath()
+    {
+        if(health <= 0)
+        {
+            for(int i = 0; i < 3; i++)
+            {
+                GameData.Instance.resources[i] += resources[i];
             }
+
+            GameData.Instance.money += money;
+            player.GetComponent<PlayerMovement>().updateInventory();
+            checkForComposters();
+            Destroy(gameObject);
         }
     }
 }

@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class BulletMove : MonoBehaviour
 {
+    public GameObject ogParent;
     public Transform target;
     public float life;
     public int damage;
