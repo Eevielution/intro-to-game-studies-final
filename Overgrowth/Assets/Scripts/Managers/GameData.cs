@@ -5,6 +5,7 @@ using UnityEngine;
 public class GameData : MonoBehaviour
 {
     // Singleton
+    // GameData.Instance.~
     public static GameData Instance;
 
     // Round variables
@@ -18,6 +19,7 @@ public class GameData : MonoBehaviour
     public List<int> resources = new List<int>(3);
     public int money;
 
+// 0: wrath plant
     public List<int> plantCount;
 
     public PlayerMovement player;

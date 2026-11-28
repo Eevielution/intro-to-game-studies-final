@@ -1405,7 +1405,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 252122631}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Bounds
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4853,7 +4853,7 @@ GameObject:
   - component: {fileID: 840777957}
   - component: {fileID: 840777956}
   - component: {fileID: 840777955}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5836,7 +5836,7 @@ GameObject:
   - component: {fileID: 1088708504}
   - component: {fileID: 1088708503}
   - component: {fileID: 1088708502}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7253,7 +7253,7 @@ GameObject:
   - component: {fileID: 1342548189}
   - component: {fileID: 1342548188}
   - component: {fileID: 1342548187}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7269,8 +7269,8 @@ Transform:
   m_GameObject: {fileID: 1342548185}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -18.9574, y: 10.4844, z: 8.26}
-  m_LocalScale: {x: 78.40354, y: 8.157006, z: 1}
+  m_LocalPosition: {x: -18.9574, y: 6.9339, z: 8.26}
+  m_LocalScale: {x: 78.40354, y: 1.0557771, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 252122631}
@@ -7725,6 +7725,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1729517473}
+  - {fileID: 1679663506}
   - {fileID: 1998975565}
   m_Father: {fileID: 1308597369}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -8497,10 +8498,11 @@ MonoBehaviour:
   selected: 0
   hotbarIcons:
   - {fileID: 1729517474}
+  - {fileID: 1679663507}
   - {fileID: 1998975566}
-  - {fileID: 0}
   placeables:
   - {fileID: 1571883021916788439, guid: df82b1e19c71a824ba5006330d63a237, type: 3}
+  - {fileID: 1571883021916788439, guid: d2481b0c2df600e40a58ad8d26a12bc7, type: 3}
   - {fileID: 5582777727238345706, guid: 45444f2b76523c84cad5dc327a098256, type: 3}
   mainCamera: {fileID: 330585545}
   inventoryText:
@@ -8982,6 +8984,81 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1665966308}
   m_Mesh: {fileID: -1080766315349166975, guid: 15773f356055448458ae6e605cea6c91, type: 3}
+--- !u!1 &1679663505
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1679663506}
+  - component: {fileID: 1679663508}
+  - component: {fileID: 1679663507}
+  m_Layer: 5
+  m_Name: Composter icon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1679663506
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679663505}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1455121156}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 129.37, y: 129.37}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1679663507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679663505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 61ff0deb8c023ac4f99dfdf46c663ccd, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1679663508
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679663505}
+  m_CullTransparentMesh: 1
 --- !u!1 &1703354478
 GameObject:
   m_ObjectHideFlags: 0
@@ -9080,7 +9157,7 @@ GameObject:
   - component: {fileID: 1728390429}
   - component: {fileID: 1728390428}
   - component: {fileID: 1728390427}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Cube (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

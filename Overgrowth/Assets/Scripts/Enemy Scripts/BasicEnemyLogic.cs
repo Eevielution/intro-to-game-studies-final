@@ -14,10 +14,13 @@ public class BasicEnemyLogic : MonoBehaviour
     public int health;
     public int damage;
     public int speed;
+    public int attackRange;
     public bool canMove = true;
     public bool canAttack;
+    public bool shoots;
     public float attackTimer;
     public float attackCooldown;
+    public float composterValue;
 
     public List<int> resources;
     public int money;
@@ -25,6 +28,7 @@ public class BasicEnemyLogic : MonoBehaviour
     public int range;
     public LayerMask goodLayer;
     public SpriteRenderer spriteRenderer;
+    public GameObject bullet;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -51,7 +55,7 @@ public class BasicEnemyLogic : MonoBehaviour
 
             float curDistance = Vector3.Distance(transform.position, currentTarget.position);
 
-            if(curDistance > 2)
+            if(curDistance > attackRange)
             {
                 float py = transform.position.y;
                 transform.position = Vector3.MoveTowards(transform.position, currentTarget.position, speed * Time.deltaTime);
@@ -60,7 +64,14 @@ public class BasicEnemyLogic : MonoBehaviour
             {
                 if(attackTimer <= 0)
                 {
-                    attack();
+                    if(!shoots)
+                    {
+                        attack();
+                    } else
+                    {
+                        shoot();
+                    }
+                    
                     attackTimer = attackCooldown;
                 }
             }
@@ -86,9 +97,26 @@ public class BasicEnemyLogic : MonoBehaviour
 
             if(currentTarget.gameObject.GetComponent<PlaceableWrapper>().health <= 0)
             {
-                Destroy(currentTarget.gameObject);
+                if(currentTarget.tag != "composter")
+                {
+                    Destroy(currentTarget.gameObject);    
+                } else
+                {
+                    currentTarget.GetComponent<ComposterLogic>().revert();
+                }
             }
         }
+    }
+
+    void shoot()
+    {
+        Debug.Log("Shoot");
+        GameObject newBullet = Instantiate(bullet);
+        newBullet.transform.position = transform.position;
+
+        newBullet.GetComponent<BulletMove>().target = currentTarget;
+        newBullet.GetComponent<BulletMove>().life = 1f;
+        newBullet.GetComponent<BulletMove>().damage = damage;
     }
 
     Transform getNewTarget()
@@ -113,9 +141,22 @@ public class BasicEnemyLogic : MonoBehaviour
         return closestEnemy;
     }
 
+    void checkForComposters()
+    {
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, range, goodLayer);
+
+        foreach(Collider col in hitColliders)
+        {
+            if(col.gameObject.tag == "composter")
+            {
+                col.gameObject.GetComponent<ComposterLogic>().updateEffect(composterValue);
+            }
+        }
+    }
+
     public void OnTriggerEnter(UnityEngine.Collider col)
     {
-        if(col.gameObject.tag == "Bullet")
+        if(col.gameObject.tag == "Bullet" && !col.gameObject.GetComponent<BulletMove>().attackPlayer)
         {
             health -= col.gameObject.GetComponent<BulletMove>().damage;
             Destroy(col.gameObject);
@@ -125,11 +166,11 @@ public class BasicEnemyLogic : MonoBehaviour
                 for(int i = 0; i < 3; i++)
                 {
                     GameData.Instance.resources[i] += resources[i];
-                    
                 }
 
                 GameData.Instance.money += money;
                 player.GetComponent<PlayerMovement>().updateInventory();
+                checkForComposters();
                 Destroy(gameObject);
             }
         }

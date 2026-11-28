@@ -1,35 +1,82 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AttackPlantLogic : MonoBehaviour
 {
+    public List<GameObject> currentCollisions;
+    public int effect;
+    public PlaceableWrapper pw;
+    public LayerMask bulletLayer;
+    public float bulletRadius;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        pw = gameObject.GetComponent<PlaceableWrapper>();
+        effect = pw.plantData.effectAmount;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, bulletRadius, bulletLayer);
+        foreach(Collider col in hitColliders)
+        {
+            BulletMove bm = col.gameObject.GetComponent<BulletMove>();
+
+            if(bm.attackPlayer)
+            {
+                pw.health -= bm.damage;
+                Destroy(bm.gameObject);
+
+                if(pw.health <= 0)
+                {
+                    Destroy(gameObject);
+                }
+            }
+        }
+    }
+
+    public void newValue(int toAdd)
+    {
+        for(int i = 0; i < currentCollisions.Count; i++)
+        {
+            if(currentCollisions[i].tag == "player")
+            {
+                currentCollisions[i].GetComponent<PlayerMovement>().damage += toAdd;
+            } else if(currentCollisions[i].tag == "gunTurret")
+            {
+                currentCollisions[i].GetComponent<GunTurretLogic>().damage += toAdd;
+            }
+        }
     }
 
     void OnCollisionEnter(Collision col)
     {
+        Debug.Log("collision entered " + col.gameObject.tag);
+
         if(col.gameObject.tag == "player")
         {
-            col.gameObject.GetComponent<PlayerMovement>().damage += 2;
+            Debug.Log("ADDING TO PLAYER");
+            col.gameObject.GetComponent<PlayerMovement>().damage += effect;
+            Debug.Log(col.gameObject.GetComponent<PlayerMovement>().damage);
+            currentCollisions.Add(col.gameObject);
         } else if(col.gameObject.tag == "gunTurret")
         {
-            col.gameObject.GetComponent<GunTurretLogic>().damage += 2;
-        }
+            col.gameObject.GetComponent<GunTurretLogic>().damage += effect;
+            currentCollisions.Add(col.gameObject);
+        } 
     }
 
     void OnCollisionExit(Collision col)
     {
         if(col.gameObject.tag == "player")
         {
-            col.gameObject.GetComponent<PlayerMovement>().damage -= 2;
+            Debug.Log("exited");
+            col.gameObject.GetComponent<PlayerMovement>().damage -= effect;
+            currentCollisions.Remove(col.gameObject);
+        } else if(col.gameObject.tag == "gunTurret")
+        {
+            currentCollisions.Remove(col.gameObject);
         }
     }
 }

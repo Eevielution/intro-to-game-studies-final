@@ -218,10 +218,13 @@ MonoBehaviour:
   health: 10
   damage: 1
   speed: 5
+  attackRange: 2
   canMove: 1
   canAttack: 0
+  shoots: 0
   attackTimer: 0
   attackCooldown: 2
+  composterValue: 0.5
   resources: 010000000100000001000000
   money: 3
   range: 15
@@ -229,6 +232,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   spriteRenderer: {fileID: 8353262621586443737}
+  bullet: {fileID: 0}
 --- !u!65 &2369450995059300079
 BoxCollider:
   m_ObjectHideFlags: 0

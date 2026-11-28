@@ -42,6 +42,7 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         GameData.Instance.startGame();
+        GameData.Instance.addPlant(0, placeables[2].GetComponent<PlaceableWrapper>().plantData);
         // GameData.Instance.addPlant(0, placeables[1].GetComponent<PlaceableWrapper>().plantData);
         RoundManager.Instance.startRound();
         updateInventory();
@@ -152,7 +153,7 @@ public class PlayerMovement : MonoBehaviour
             hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.b, hotbarIcons[selected].color.g, 0.5f);
             selected++;
 
-            if(selected > 1)
+            if(selected > 2)
             {
                 selected = 0;
             }
@@ -167,7 +168,7 @@ public class PlayerMovement : MonoBehaviour
 
             if(selected < 0)
             {
-                selected = 1;
+                selected = 2;
             }
 
             hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.b, hotbarIcons[selected].color.g, 1);
@@ -228,6 +229,20 @@ public class PlayerMovement : MonoBehaviour
 
                     updateInventory();
                 }
+            }
+        }
+    }
+
+    public void OnTriggerEnter(UnityEngine.Collider col)
+    {
+        if(col.gameObject.tag == "Bullet" && col.gameObject.GetComponent<BulletMove>().attackPlayer)
+        {
+            health -= col.gameObject.GetComponent<BulletMove>().damage;
+            Destroy(col.gameObject);
+
+            if(health <= 0)
+            {
+                SceneManager.LoadScene(0);
             }
         }
     }

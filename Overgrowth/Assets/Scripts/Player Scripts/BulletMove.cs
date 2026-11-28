@@ -7,6 +7,7 @@ public class BulletMove : MonoBehaviour
     public float life;
     public int damage;
     public int speed;
+    public bool attackPlayer;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -8,12 +8,15 @@ public class GunTurretLogic : MonoBehaviour
     public GameObject bullet;
     public float attackCoolDown = 2f;
     public float coolDownTimer = 0;
+    public float bulletRadius;
+    public LayerMask bulletLayer;
     public int damage;
+    public PlaceableWrapper pw;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        pw = gameObject.GetComponent<PlaceableWrapper>();
     }
 
     // Update is called once per frame
@@ -27,6 +30,23 @@ public class GunTurretLogic : MonoBehaviour
             {
                 attack(target);
                 coolDownTimer = attackCoolDown;
+            }
+        }
+
+        Collider[] hitColliders = Physics.OverlapSphere(transform.position, bulletRadius, bulletLayer);
+        foreach(Collider col in hitColliders)
+        {
+            BulletMove bm = col.gameObject.GetComponent<BulletMove>();
+
+            if(bm.attackPlayer)
+            {
+                pw.health -= bm.damage;
+                Destroy(bm.gameObject);
+
+                if(pw.health <= 0)
+                {
+                    Destroy(gameObject);
+                }
             }
         }
     }
