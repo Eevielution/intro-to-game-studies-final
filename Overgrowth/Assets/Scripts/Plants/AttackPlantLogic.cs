@@ -27,7 +27,7 @@ public class AttackPlantLogic : MonoBehaviour
             {
                 pw.health -= bm.damage;
 
-                if(pw.hasThorns)
+                if(pw.hasThorns && bm.ogParent != null)
                 {
                     bm.ogParent.GetComponent<BasicEnemyLogic>().health -= bm.damage;
 
@@ -48,12 +48,15 @@ public class AttackPlantLogic : MonoBehaviour
     {
         for(int i = 0; i < currentCollisions.Count; i++)
         {
-            if(currentCollisions[i].tag == "player")
+            if(currentCollisions[i] != null)
             {
-                currentCollisions[i].GetComponent<PlayerMovement>().damage += toAdd;
-            } else if(currentCollisions[i].tag == "gunTurret")
-            {
-                currentCollisions[i].GetComponent<GunTurretLogic>().damage += toAdd;
+                if(currentCollisions[i].tag == "player")
+                {
+                    currentCollisions[i].GetComponent<PlayerMovement>().damage += toAdd;
+                } else if(currentCollisions[i].tag == "gunTurret")
+                {
+                    currentCollisions[i].GetComponent<GunTurretLogic>().damage += toAdd;
+                }
             }
         }
     }

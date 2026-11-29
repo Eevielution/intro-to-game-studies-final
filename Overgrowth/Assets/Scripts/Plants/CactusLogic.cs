@@ -23,7 +23,7 @@ public class CactusLogic : MonoBehaviour
             {
                 pw.health -= bm.damage;
 
-                if(pw.hasThorns)
+                if(pw.hasThorns && bm.ogParent)
                 {
                     bm.ogParent.GetComponent<BasicEnemyLogic>().health -= bm.damage;
 

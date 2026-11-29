@@ -191,6 +191,7 @@ public class BasicEnemyLogic : MonoBehaviour
 
             GameData.Instance.money += money;
             player.GetComponent<PlayerMovement>().updateInventory();
+            player.GetComponent<PlayerMovement>().updateColors();
             checkForComposters();
             Destroy(gameObject);
         }

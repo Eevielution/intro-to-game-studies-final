@@ -39,6 +39,10 @@ public class PlayerMovement : MonoBehaviour
     public List<TextMeshProUGUI> inventoryText;
     public TextMeshProUGUI healthText;
 
+    // color stuff
+    // public Color red = new Color(255, 119, 119);
+    // public Color green = new Color(120, 255, 120);
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -47,6 +51,7 @@ public class PlayerMovement : MonoBehaviour
         GameData.Instance.addPlant(1, placeables[3].GetComponent<PlaceableWrapper>().plantData);
         RoundManager.Instance.startRound();
         updateInventory();
+        updateColors();
     }
 
     void FixedUpdate()
@@ -151,7 +156,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if(Mouse.current.scroll.ReadValue().y > 0)
         {
-            hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.b, hotbarIcons[selected].color.g, 0.5f);
+            hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.g, hotbarIcons[selected].color.b, 0.5f);
             selected++;
 
             if(selected > 3)
@@ -159,12 +164,12 @@ public class PlayerMovement : MonoBehaviour
                 selected = 0;
             }
 
-            hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.b, hotbarIcons[selected].color.g, 1);
+            hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.g, hotbarIcons[selected].color.b, 1);
         }
 
         if(Mouse.current.scroll.ReadValue().y < 0)
         {
-            hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.b, hotbarIcons[selected].color.g, 0.5f);
+            hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.g, hotbarIcons[selected].color.b, 0.5f);
             selected--;
 
             if(selected < 0)
@@ -172,7 +177,7 @@ public class PlayerMovement : MonoBehaviour
                 selected = 3;
             }
 
-            hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.b, hotbarIcons[selected].color.g, 1);
+            hotbarIcons[selected].color = new Color(hotbarIcons[selected].color.r, hotbarIcons[selected].color.g, hotbarIcons[selected].color.b, 1);
         }
     }
 
@@ -183,6 +188,7 @@ public class PlayerMovement : MonoBehaviour
         inventoryText[1].text = "Thornes - " + GameData.Instance.resources[2];
         inventoryText[2].text = "Petals - " + GameData.Instance.resources[1];
         inventoryText[3].text = "- " + GameData.Instance.plantCount[0];
+        inventoryText[4].text = "- " + GameData.Instance.plantCount[1];
     }
 
     void place()
@@ -229,6 +235,7 @@ public class PlayerMovement : MonoBehaviour
                     }
 
                     updateInventory();
+                    updateColors();
                 }
             }
         }
@@ -240,7 +247,7 @@ public class PlayerMovement : MonoBehaviour
         {
             health -= col.gameObject.GetComponent<BulletMove>().damage;
 
-            if(hasThorns)
+            if(hasThorns && col.gameObject.GetComponent<BulletMove>().ogParent != null)
             {
                 // this is disgusting, fix it later
                 col.gameObject.GetComponent<BulletMove>().ogParent.GetComponent<BasicEnemyLogic>().health -=  col.gameObject.GetComponent<BulletMove>().damage;
@@ -253,6 +260,38 @@ public class PlayerMovement : MonoBehaviour
             if(health <= 0)
             {
                 SceneManager.LoadScene(0);
+            }
+        }
+    }
+
+    public void updateColors()
+    {
+        for(int i = 0; i < hotbarIcons.Count; i++)
+        {
+            PlaceableWrapper on = placeables[i].GetComponent<PlaceableWrapper>();
+
+            if(on.placeable.type == "turret")
+            {
+                if(on.placeable.cost[0] <= GameData.Instance.resources[0] && on.placeable.cost[2] <= GameData.Instance.resources[2] && on.placeable.cost[1] <= GameData.Instance.resources[1])
+                {
+                    Debug.Log("had enough for turret");
+                    hotbarIcons[i].color = new Color(120f/255f, 255f/255f, 120f/255f, hotbarIcons[i].color.a);
+                } else
+                {
+                    Debug.Log("did not have enough for turret");
+                    hotbarIcons[i].color = new Color(255f/255f, 119f/255f, 119f/255f, hotbarIcons[i].color.a);
+                }
+            } else
+            {
+                if(GameData.Instance.plantCount[on.placeable.cost[0]] > 0)
+                {
+                    Debug.Log("had enough for plant");
+                    hotbarIcons[i].color = new Color(120f/255f, 255f/255f, 120f/255f, hotbarIcons[i].color.a);
+                } else
+                {
+                    Debug.Log("did not have enough for [;ant]");
+                    hotbarIcons[i].color = new Color(255f/255f, 119f/255f, 119f/255f, hotbarIcons[i].color.a);
+                }
             }
         }
     }

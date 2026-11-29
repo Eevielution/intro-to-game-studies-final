@@ -42,7 +42,7 @@ public class GunTurretLogic : MonoBehaviour
             {
                 pw.health -= bm.damage;
 
-                if(pw.hasThorns)
+                if(pw.hasThorns && bm.ogParent != null)
                 {
                     bm.ogParent.GetComponent<BasicEnemyLogic>().health -= bm.damage;
 

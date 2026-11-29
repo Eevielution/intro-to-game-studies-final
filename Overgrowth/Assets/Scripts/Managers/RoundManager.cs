@@ -201,5 +201,6 @@ public class RoundManager : MonoBehaviour
 
         moneyText.text = "Gold: " + GameData.Instance.money;
         playerMovement.updateInventory();
+        playerMovement.updateColors();
     }
 }

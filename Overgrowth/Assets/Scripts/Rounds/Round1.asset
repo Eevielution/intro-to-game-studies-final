@@ -12,11 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8affeb3862bb2c448ae6799cabec7c2d, type: 3}
   m_Name: Round1
   m_EditorClassIdentifier: 
-  blobCount: 2
+  blobCount: 1
   blobs:
-  - {fileID: 11400000, guid: 661724bfd27129f4da769400d41df115, type: 2}
   - {fileID: 11400000, guid: 978556a951304704b94f95c0ddca8df4, type: 2}
   blobLengths:
-  - 60
   - 0
-  roundLength: 120
+  roundLength: 45
